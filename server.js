@@ -2,6 +2,8 @@ import express from 'express'
 
 const app = express();
 
+app.use(express.json())
+
 app.get('/', (req, res) => {
     res.send("Welcome to Learning Express")
 })
@@ -39,6 +41,37 @@ app.patch("/users/:id", (req, res) => {
 app.delete("/users/:id", (req, res) => {
   res.send("deleting a user");
 });
+
+
+// Params And Query
+
+app.get('/user/:id', (req, res) => {
+    const id = req.params.id;
+
+    res.send(`Users id is ${id}`)
+})
+
+app.get("/user", (req, res) => {
+  const { id,name } = req.query;
+
+  res.send(`Users id is ${id} & name is ${name}`);
+});
+
+app.post('/register', (req, res) => {
+    const { fullName, email, age } = req.body;
+
+    console.log(fullName);
+    console.log(email);
+    console.log(age);
+
+
+    res.send({
+        fullName,
+        email,
+        age
+    })
+    
+})
 
 
 app.listen(3000, () => {
