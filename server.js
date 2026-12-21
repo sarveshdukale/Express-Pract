@@ -4,74 +4,107 @@ const app = express();
 
 app.use(express.json())
 
-app.get('/', (req, res) => {
-    res.send("Welcome to Learning Express")
-})
+let users = [
+    { id: 1, name: "Sarvesh" },
+    { id: 2, name: "Aishwrya" }
+]
 
-app.get("/about", (req, res) => {
-  res.send("I am learning Express js");
-});
+app.get('/users', (req, res) => {
+    if (!users) {
+        return res.status(400).send({
+            success: false,
+            message:"Users not found"
+        })
+    }
 
-app.get("/contact", (req, res) => {
-    res.status(200).json({
-        name: "sarvesh",
-        goal: "to learn Backend",
-        
-  })
-});
-
-// HTTP METHODS
-
-app.get("/users", (req, res) => {
-    res.send("Getting all users");
-})
-
-app.post("/users", (req, res) => {
-  res.send("Creating new user");
-});
-
-app.put("/users/:id", (req, res) => {
-  res.send("Repacing existing user");
-});
-
-app.patch("/users/:id", (req, res) => {
-  res.send("updating something of user");
-});
-
-app.delete("/users/:id", (req, res) => {
-  res.send("deleting a user");
-});
-
-
-// Params And Query
-
-app.get('/user/:id', (req, res) => {
-    const id = req.params.id;
-
-    res.send(`Users id is ${id}`)
-})
-
-app.get("/user", (req, res) => {
-  const { id,name } = req.query;
-
-  res.send(`Users id is ${id} & name is ${name}`);
-});
-
-app.post('/register', (req, res) => {
-    const { fullName, email, age } = req.body;
-
-    console.log(fullName);
-    console.log(email);
-    console.log(age);
-
-
-    res.send({
-        fullName,
-        email,
-        age
+    return res.status(200).json({
+        success: true,
+        message: "All users are here",
+        users
     })
-    
 })
+
+app.get('/user/:id',(req,res) => {
+    const { id } = req.params;
+
+    
+    if (!id) {
+        return res.status(400).json({
+          success: false,
+          message: "Plese provide id",
+        });
+    }
+    
+    const user = users.find(u => u.id == id)
+
+    if (!user) {
+        return res.status(404).json({
+            success: false,
+            message:"user with this id not found"
+        })
+    }
+
+    return res.status(200).json({
+        success: true,
+        message: "user found succefully",
+        user
+    });
+})
+
+app.post('/users/add', (req, res) => {
+    const { name } = req.body;
+
+    if (!name) {
+        return res.status(400).json({
+            success: false,
+            message:"Enter all details"
+        })
+    }
+
+    const user = {
+        id: users.length + 1,
+        name
+    }
+
+    users.push(user);
+
+    return res.status(201).json({
+        success: true,
+        message: "User created succesfully",
+        user
+    })
+})
+
+app.patch("users/:id", (req, res) => {
+    const { id } = req.params;
+    
+    const { name } = req.body;
+
+  if (!id) {
+    return res.status(400).json({
+      success: false,
+      message: "Plese provide id",
+    });
+  }
+
+  const user = users.find((u) => u.id === id);
+
+  if (!user) {
+    return res.status(404).json({
+      success: false,
+      message: "user with this id not found",
+    });
+    }
+    
+    user.name = name
+
+  return res.status(200).json({
+    success: true,
+    message: "user found succefully",
+    user,
+  });
+});
+
 
 
 app.listen(3000, () => {
