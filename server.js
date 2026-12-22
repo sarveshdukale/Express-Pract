@@ -1,114 +1,115 @@
-import express from 'express'
-
+import express from "express";
+import UserRouter from "./routes/user.route.js";
+import router from "./routes/blogs.route.js";
 
 const app = express();
 
-app.use(express.json())
+app.use(express.json());
 
-let users = [
-    { id: 1, name: "Sarvesh" },
-    { id: 2, name: "Aishwrya" }
-]
+// let users = [
+//     { id: 1, name: "Sarvesh" },
+//     { id: 2, name: "Aishwrya" }
+// ]
 
-app.get('/users', (req, res) => {
-    if (!users) {
-        return res.status(400).send({
-            success: false,
-            message:"Users not found"
-        })
-    }
+// app.get('/users', (req, res) => {
+//     if (!users) {
+//         return res.status(400).send({
+//             success: false,
+//             message:"Users not found"
+//         })
+//     }
 
-    return res.status(200).json({
-        success: true,
-        message: "All users are here",
-        users
-    })
-})
+//     return res.status(200).json({
+//         success: true,
+//         message: "All users are here",
+//         users
+//     })
+// })
 
-app.get('/user/:id',(req,res) => {
-    const { id } = req.params;
+// app.get('/user/:id',(req,res) => {
+//     const { id } = req.params;
 
-    
-    if (!id) {
-        return res.status(400).json({
-          success: false,
-          message: "Plese provide id",
-        });
-    }
-    
-    const user = users.find(u => u.id == id)
+//     if (!id) {
+//         return res.status(400).json({
+//           success: false,
+//           message: "Plese provide id",
+//         });
+//     }
 
-    if (!user) {
-        return res.status(404).json({
-            success: false,
-            message:"user with this id not found"
-        })
-    }
+//     const user = users.find(u => u.id == id)
 
-    return res.status(200).json({
-        success: true,
-        message: "user found succefully",
-        user
-    });
-})
+//     if (!user) {
+//         return res.status(404).json({
+//             success: false,
+//             message:"user with this id not found"
+//         })
+//     }
 
-app.post('/users/add', (req, res) => {
-    const { name } = req.body;
+//     return res.status(200).json({
+//         success: true,
+//         message: "user found succefully",
+//         user
+//     });
+// })
 
-    if (!name) {
-        return res.status(400).json({
-            success: false,
-            message:"Enter all details"
-        })
-    }
+// app.post('/users/add', (req, res) => {
+//     const { name } = req.body;
 
-    const user = {
-        id: users.length + 1,
-        name
-    }
+//     if (!name) {
+//         return res.status(400).json({
+//             success: false,
+//             message:"Enter all details"
+//         })
+//     }
 
-    users.push(user);
+//     const user = {
+//         id: users.length + 1,
+//         name
+//     }
 
-    return res.status(201).json({
-        success: true,
-        message: "User created succesfully",
-        user
-    })
-})
+//     users.push(user);
 
-app.patch("users/:id", (req, res) => {
-    const { id } = req.params;
-    
-    const { name } = req.body;
+//     return res.status(201).json({
+//         success: true,
+//         message: "User created succesfully",
+//         user
+//     })
+// })
 
-  if (!id) {
-    return res.status(400).json({
-      success: false,
-      message: "Plese provide id",
-    });
-  }
+// app.patch("users/:id", (req, res) => {
+//     const { id } = req.params;
 
-  const user = users.find((u) => u.id === id);
+//     const { name } = req.body;
 
-  if (!user) {
-    return res.status(404).json({
-      success: false,
-      message: "user with this id not found",
-    });
-    }
-    
-    user.name = name
+//   if (!id) {
+//     return res.status(400).json({
+//       success: false,
+//       message: "Plese provide id",
+//     });
+//   }
 
-  return res.status(200).json({
-    success: true,
-    message: "user found succefully",
-    user,
-  });
-});
+//   const user = users.find((u) => u.id === id);
 
+//   if (!user) {
+//     return res.status(404).json({
+//       success: false,
+//       message: "user with this id not found",
+//     });
+//     }
 
+//     user.name = name
+
+//   return res.status(200).json({
+//     success: true,
+//     message: "user found succefully",
+//     user,
+//   });
+// });
+
+app.use("/api/user", UserRouter);
+
+app.use("/api/blogs", router);
 
 app.listen(3000, () => {
-    console.log("Server is running...");
-    
-})
+  console.log("Server is running...");
+});
