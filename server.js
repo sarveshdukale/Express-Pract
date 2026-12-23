@@ -1,6 +1,7 @@
 import express from "express";
 import UserRouter from "./routes/user.route.js";
 import router from "./routes/blogs.route.js";
+import connectDB from "./config/db.js";
 
 const app = express();
 
@@ -109,6 +110,8 @@ app.use(express.json());
 app.use("/api/user", UserRouter);
 
 app.use("/api/blogs", router);
+
+await connectDB();
 
 app.listen(3000, () => {
   console.log("Server is running...");
