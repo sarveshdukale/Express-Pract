@@ -1,18 +1,15 @@
 import express from 'express';
+import { fetchAllUsers, handleRegistration } from '../controllers/user.controller.js';
 
 const router = express.Router();
 
-router.get('/', (req,res) => {
-    res.send("All users")
-})
+router.get('/', fetchAllUsers)
 
 router.get("/profile", (req, res) => {
   res.send("users profile");
 });
 
-router.post("/register", (req, res) => {
-  res.send("user register");
-});
+router.post("/register", handleRegistration);
 
 router.post("/login", (req, res) => {
   res.send("user login");
