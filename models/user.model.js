@@ -10,6 +10,7 @@ const userSchema =  mongoose.Schema({
         type: String,
         required: true,
         unique: true,
+        lowercase: true
     },
     password: {
         type: String,
@@ -19,6 +20,11 @@ const userSchema =  mongoose.Schema({
     age: {
         type: Number,
         required: true
+    },
+    role: {
+        type: String,
+        enum: ["user", "admin"],
+        defaul : "user"
     }
 })
 
