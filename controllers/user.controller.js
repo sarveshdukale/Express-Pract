@@ -53,4 +53,53 @@ const fetchAllUsers = async(req,res) => {
     });
 }
 
-export {handleRegistration,fetchAllUsers}
+const handleGetUserById = async(req, res) => {
+    const { id } = req.params;
+
+    const user = await User.findById(id);
+
+    if (!user) {
+        return res.status(404).json({
+            success: false,
+            message:"User not found "
+        })
+    }
+
+    return res.status(200).json({
+        success: true,
+        message: "User fethced successfully",
+        user
+    })
+}
+
+const handleUpdateUser = async(req,res) => {
+    const { fullName, password } = req.body;
+
+    const { id } = req.params;
+
+    if (!fullName && !password) {
+        return res.status(400).json({
+            success: false,
+            message:"Not possible to change this "
+        })
+    }
+
+    const user = await User.findByIdAndUpdate(id,
+        {
+            fullName,
+            password
+        },
+        {
+            new: true,
+            runValidators:true
+        }
+    )
+
+    return res.status(201).json({
+        success: true,
+        message: "User updated successfully",
+        user
+    })
+}
+
+export {handleRegistration,fetchAllUsers,handleGetUserById,handleUpdateUser}
