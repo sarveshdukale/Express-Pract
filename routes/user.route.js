@@ -1,5 +1,5 @@
 import express from 'express';
-import { fetchAllUsers, handleGetUserById, handleRegistration, handleUpdateUser } from '../controllers/user.controller.js';
+import { fetchAllUsers, handleDeleteUser, handleGetUserById, handleRegistration, handleUpdateUser } from '../controllers/user.controller.js';
 
 const router = express.Router();
 
@@ -12,6 +12,8 @@ router.get("/profile", (req, res) => {
 
 router.post("/register", handleRegistration);
 router.post("/:id", handleUpdateUser);
+
+router.delete("/:id", handleDeleteUser);
 
 router.post("/login", (req, res) => {
   res.send("user login");

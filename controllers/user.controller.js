@@ -102,4 +102,22 @@ const handleUpdateUser = async(req,res) => {
     })
 }
 
-export {handleRegistration,fetchAllUsers,handleGetUserById,handleUpdateUser}
+const handleDeleteUser = async(req, res) => {
+    const { id } = req.params;
+
+    const user = await User.findByIdAndDelete(id);
+
+    if (!user) {
+        return res.status(400).json({
+            success: false,
+            message: `User not found with thi id ${id}`,
+        })
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: `User Deleted successfully of this id ${id}`,
+    });
+};
+
+export {handleRegistration,fetchAllUsers,handleGetUserById,handleUpdateUser,handleDeleteUser}
