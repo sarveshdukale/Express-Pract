@@ -14,6 +14,15 @@ const handleRegistration = async(req, res) => {
             message:"Provide all details"
         })
         }
+
+        const isExist = await User.find(email);
+
+        if (!isExist) {
+            return res.status(400).json({
+              success: false,
+              message: "User allready exists with this email",
+            });
+        }
         
         const hashedPassword = await bcrypt.hash(password, 12);
     
