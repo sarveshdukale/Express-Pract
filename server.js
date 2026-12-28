@@ -1,6 +1,7 @@
 import express from "express";
 import UserRouter from "./routes/user.route.js";
-import router from "./routes/blogs.route.js";
+import blogsRouter from "./routes/blogs.route.js";
+import adminRouter from "./routes/admin.route.js";
 import connectDB from "./config/db.js";
 
 const app = express();
@@ -109,7 +110,9 @@ app.use(express.json());
 
 app.use("/api/user", UserRouter);
 
-app.use("/api/blogs", router);
+app.use("/api/admin",adminRouter)
+
+app.use("/api/blogs", blogsRouter);
 
 await connectDB();
 
