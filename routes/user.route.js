@@ -1,23 +1,19 @@
 import express from 'express';
-import { fetchAllUsers, handleDeleteUser, handleGetUserById, handleLogin, handleRegistration, handleUpdateUser } from '../controllers/user.controller.js';
+import { fetchAllUsers, handleDeleteUser, handleGetUserById, handleLogin, handleProfile, handleRegistration, handleUpdateUser } from '../controllers/user.controller.js';
+import authMiddleware from '../middlewares/auth.middleware.js';
 
 const router = express.Router();
 
 router.get('/', fetchAllUsers);
-router.get("/:id", handleGetUserById);
 
-router.get("/profile", (req, res) => {
-  res.send("users profile");
-});
+router.get("/profile", authMiddleware, handleProfile);
 
 router.post("/register", handleRegistration);
-router.post("/:id", handleUpdateUser);
 router.post("/", handleLogin);
 
+router.get("/:id", handleGetUserById);
+router.patch("/:id", handleUpdateUser);
 router.delete("/:id", handleDeleteUser);
 
-router.post("/login", (req, res) => {
-  res.send("user login");
-});
 
 export default router
