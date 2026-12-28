@@ -2,7 +2,7 @@ import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import User from "../models/user.model.js";
 
-const secret = "mySecret123"
+export const secret = "mySecret123"
 
 const handleRegistration = async(req, res) => {
     try {
