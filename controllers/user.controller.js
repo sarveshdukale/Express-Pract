@@ -15,7 +15,7 @@ const handleRegistration = async(req, res) => {
         })
         }
 
-        const isExist = await User.find(email);
+        const isExist = await User.find({ email });
 
         if (!isExist) {
             return res.status(400).json({
@@ -75,7 +75,7 @@ const handleLogin = async(req,res) => {
 
     const payload = {
       id: user._id,
-      role: "user",
+      role: user.role,
     };
 
     const token = jwt.sign(payload,secret,{expiresIn:"1h"})
@@ -175,4 +175,35 @@ const handleDeleteUser = async(req, res) => {
     });
 };
 
-export {handleRegistration,fetchAllUsers,handleGetUserById,handleUpdateUser,handleDeleteUser,handleLogin}
+const handleProfile = async(req, res) => {
+    try {
+
+        const user = await User.findById(req.user.id);
+
+        if (!user) {
+            return res.status(400).json({
+                success: false,
+                message:"User not found"
+            })
+        }
+
+
+
+        res.status(200).json({
+            success: true,
+            message: 'User found',
+            user
+        });
+        
+        
+    } catch (err) {
+        console.log(err);
+        return res.status(400).json({
+            success: false,
+            message:"Something went wrong"
+        })
+        
+    }
+}
+
+export {handleRegistration,fetchAllUsers,handleGetUserById,handleUpdateUser,handleDeleteUser,handleLogin,handleProfile}

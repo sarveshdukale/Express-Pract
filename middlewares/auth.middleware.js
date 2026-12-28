@@ -1,5 +1,5 @@
-import jsw from 'jsonwebtoken';
-import { secret } from '../controllers/user.controller';
+import jwt from 'jsonwebtoken';
+import { secret } from '../controllers/user.controller.js';
 
 const authMiddleware = (req, res, next) => {
     try {
@@ -13,13 +13,15 @@ const authMiddleware = (req, res, next) => {
         
         const token = authHeader.split(" ")[1];
 
-        const decoded = jwt.verify(token,secret );
+      const decoded = jwt.verify(token, secret);
         
         req.user = decoded;
 
         next();
         
     } catch (err) {
+      console.log(err);
+      
          return res.status(401).json({
            message: "Invalid or expired token",
          });
