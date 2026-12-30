@@ -7,6 +7,7 @@ import connectDB from "./config/db.js";
 const app = express();
 
 app.use(express.json());
+app.use('/uploads',express.static('uploads')) 
 
 // let users = [
 //     { id: 1, name: "Sarvesh" },
